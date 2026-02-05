@@ -2,20 +2,31 @@
 import Container from '../common/Container.astro';
 import SectionTitle from '../common/SectionTitle.astro';
 import { projects } from '../../data/projects';
+import { useTranslations } from '../../i18n/utils';
+import type { Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
 ---
 
 <section id="projects" class="relative py-24">
-  <Container>
-    <SectionTitle
-      title="Proyectos"
-      subtitle="Algunos de los productos en los que he aportado soluciones de software"
-    />
+  <!-- Background gradient -->
+  <div
+    class="from-secondary/5 to-accent/5 pointer-events-none absolute inset-0 bg-gradient-to-tl via-transparent">
+  </div>
+
+  <Container class="relative z-10">
+    <SectionTitle title={t.projects.title} subtitle={t.projects.subtitle} />
 
     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {
         projects.map((project, index) => (
           <article
-            class="scroll-animate glass group hover:shadow-primary/10 flex flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="scroll-animate glass hover:shadow-primary/10 group flex flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
             style={`animation-delay: ${index * 0.1}s;`}>
             <div class="mb-4 flex items-start justify-between">
               <div>
@@ -27,8 +38,8 @@ import { projects } from '../../data/projects';
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-light-muted hover:text-primary shrink-0 transition-colors"
-                aria-label={`Visitar ${project.name}`}>
+                class="text-light-muted hover:text-primary shrink-0 transition-all duration-300 hover:scale-110"
+                aria-label={`${locale === 'en' ? 'Visit' : 'Visitar'} ${project.name}`}>
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path
                     stroke-linecap="round"
@@ -41,15 +52,15 @@ import { projects } from '../../data/projects';
             </div>
 
             <p class="text-light-muted mb-4 flex-grow text-sm leading-relaxed">
-              {project.description}
+              {project.description[locale]}
             </p>
 
             <div class="mb-4">
               <h4 class="mb-2 text-xs font-semibold tracking-wider text-white/60 uppercase">
-                Mi aporte
+                {t.projects.contribution}
               </h4>
               <ul class="space-y-1">
-                {project.contributions.slice(0, 3).map((contribution) => (
+                {project.contributions[locale].slice(0, 3).map((contribution) => (
                   <li class="text-light-muted flex items-start gap-2 text-sm">
                     <svg
                       class="text-primary mt-1 h-3 w-3 shrink-0"
@@ -69,7 +80,9 @@ import { projects } from '../../data/projects';
 
             <div class="mt-auto flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
-                <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-white/70">{tech}</span>
+                <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-white/70 transition-colors hover:bg-white/10">
+                  {tech}
+                </span>
               ))}
             </div>
           </article>

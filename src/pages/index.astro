@@ -8,17 +8,22 @@ import Projects from '../components/sections/Projects.astro';
 import Experience from '../components/sections/Experience.astro';
 import Skills from '../components/sections/Skills.astro';
 import Contact from '../components/sections/Contact.astro';
+
+const locale = 'en';
+const title = 'InyerM | Tech Lead & Software Architect';
+const description =
+  'Tech Lead and Software Architect with 5+ years of experience building scalable cloud architectures, leading high-performance teams, and delivering innovative software solutions.';
 ---
 
-<Layout title="Inyer Marin | Tech Lead & Software Architect">
-  <Navbar />
+<Layout title={title} description={description} locale={locale}>
+  <Navbar locale={locale} />
   <main>
-    <Hero />
-    <About />
-    <Projects />
-    <Experience />
-    <Skills />
-    <Contact />
+    <Hero locale={locale} />
+    <About locale={locale} />
+    <Projects locale={locale} />
+    <Experience locale={locale} />
+    <Skills locale={locale} />
+    <Contact locale={locale} />
   </main>
-  <Footer />
+  <Footer locale={locale} />
 </Layout>

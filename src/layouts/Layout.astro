@@ -1,40 +1,116 @@
 ---
 import '../styles/global.css';
+import { personal } from '../data/personal';
+import type { Locale } from '../i18n/translations';
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
+  locale: Locale;
+  canonicalUrl?: string;
 }
 
-const {
-  title,
-  description = 'Tech Lead & Software Architect especializado en arquitecturas escalables, AWS y desarrollo fullstack.',
-} = Astro.props;
+const { title, description, locale, canonicalUrl } = Astro.props;
+
+const siteUrl = 'https://inyerm.com';
+const currentUrl = canonicalUrl || Astro.url.pathname;
+const fullUrl = `${siteUrl}${currentUrl}`;
+
+const alternateUrls = {
+  en: siteUrl,
+  es: `${siteUrl}/es`,
+};
+
+const keywords = {
+  en: 'Tech Lead, Software Architect, Full Stack Developer, Node.js, TypeScript, React, AWS, Cloud Architecture, Microservices, Colombia, Remote Developer, Team Leadership',
+  es: 'Líder Técnico, Arquitecto de Software, Desarrollador Full Stack, Node.js, TypeScript, React, AWS, Arquitectura Cloud, Microservicios, Colombia, Desarrollador Remoto, Liderazgo de Equipos',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: personal.name,
+  url: siteUrl,
+  image: `${siteUrl}/og-image.png`,
+  sameAs: [personal.social.linkedin, personal.social.github],
+  jobTitle:
+    locale === 'en' ? 'Tech Lead & Software Architect' : 'Líder Técnico & Arquitecto de Software',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Linda Mar Associates',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Pereira',
+    addressCountry: 'Colombia',
+  },
+  knowsAbout: [
+    'Software Architecture',
+    'Cloud Computing',
+    'AWS',
+    'Node.js',
+    'TypeScript',
+    'React',
+    'Microservices',
+    'Team Leadership',
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="author" content="Inyer Marin Medina" />
 
-    <!-- Open Graph -->
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords[locale]} />
+    <meta name="author" content={personal.name} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical & Alternates -->
+    <link rel="canonical" href={fullUrl} />
+    <link rel="alternate" hreflang="en" href={alternateUrls.en} />
+    <link rel="alternate" hreflang="es" href={alternateUrls.es} />
+    <link rel="alternate" hreflang="x-default" href={alternateUrls.en} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={fullUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content={`${siteUrl}/og-image.png`} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_ES'} />
+    <meta property="og:site_name" content="InyerM" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={fullUrl} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={`${siteUrl}/og-image.png`} />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
 
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
   </head>
   <body class="antialiased">
     <slot />

@@ -2,14 +2,23 @@
 import Container from '../common/Container.astro';
 import SectionTitle from '../common/SectionTitle.astro';
 import { skills } from '../../data/personal';
+import { useTranslations } from '../../i18n/utils';
+import type { Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
 
 const skillCategories = [
-  { title: 'Lenguajes', items: skills.languages, icon: 'code' },
-  { title: 'Frameworks', items: skills.frameworks, icon: 'layers' },
-  { title: 'DevOps & Cloud', items: skills.devops, icon: 'cloud' },
-  { title: 'Bases de Datos', items: skills.databases, icon: 'database' },
-  { title: 'Testing', items: skills.testing, icon: 'check' },
-  { title: 'Soft Skills', items: skills.soft, icon: 'users' },
+  { title: t.skills.categories.languages, items: skills.languages, icon: 'code' },
+  { title: t.skills.categories.frameworks, items: skills.frameworks, icon: 'layers' },
+  { title: t.skills.categories.devops, items: skills.devops, icon: 'cloud' },
+  { title: t.skills.categories.databases, items: skills.databases, icon: 'database' },
+  { title: t.skills.categories.testing, items: skills.testing, icon: 'check' },
+  { title: t.skills.categories.soft, items: skills.soft[locale], icon: 'users' },
 ];
 
 const icons: Record<string, string> = {
@@ -28,8 +37,13 @@ const icons: Record<string, string> = {
 ---
 
 <section id="skills" class="relative py-24">
-  <Container>
-    <SectionTitle title="Tecnologías" subtitle="Herramientas y tecnologías con las que trabajo" />
+  <!-- Background gradient -->
+  <div
+    class="from-accent/5 to-primary/5 pointer-events-none absolute inset-0 bg-gradient-to-bl via-transparent">
+  </div>
+
+  <Container class="relative z-10">
+    <SectionTitle title={t.skills.title} subtitle={t.skills.subtitle} />
 
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {
@@ -37,9 +51,8 @@ const icons: Record<string, string> = {
           <div
             class="scroll-animate glass rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02]"
             style={`animation-delay: ${index * 0.1}s;`}>
-            {/* Header */}
             <div class="mb-4 flex items-center gap-3">
-              <div class="bg-primary/10 rounded-lg p-2">
+              <div class="from-primary/20 to-secondary/20 rounded-lg bg-gradient-to-br p-2">
                 <svg
                   class="text-primary h-6 w-6"
                   fill="none"
@@ -51,7 +64,6 @@ const icons: Record<string, string> = {
               <h3 class="text-lg font-bold">{category.title}</h3>
             </div>
 
-            {/* Skills */}
             <div class="flex flex-wrap gap-2">
               {category.items.map((skill) => (
                 <span class="hover:bg-primary/10 hover:border-primary/30 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm transition-colors">

@@ -3,10 +3,19 @@ import Container from '../common/Container.astro';
 import SectionTitle from '../common/SectionTitle.astro';
 import Button from '../common/Button.astro';
 import { personal } from '../../data/personal';
+import { useTranslations } from '../../i18n/utils';
+import type { Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
 
 const contactMethods = [
   {
-    label: 'Email',
+    label: t.contact.email,
     value: personal.email,
     href: `mailto:${personal.email}`,
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />',
@@ -26,7 +35,7 @@ const contactMethods = [
     svgFill: true,
   },
   {
-    label: 'Ubicación',
+    label: t.contact.location,
     value: personal.location,
     href: null,
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />',
@@ -36,10 +45,12 @@ const contactMethods = [
 
 <section id="contact" class="relative py-24">
   <!-- Background accent -->
-  <div class="bg-secondary/5 pointer-events-none absolute inset-0 skew-y-3 transform"></div>
+  <div
+    class="from-secondary/5 via-accent/5 to-primary/5 pointer-events-none absolute inset-0 skew-y-3 transform bg-gradient-to-r">
+  </div>
 
   <Container class="relative z-10">
-    <SectionTitle title="Contacto" subtitle="¿Tienes un proyecto en mente? ¡Hablemos!" />
+    <SectionTitle title={t.contact.title} subtitle={t.contact.subtitle} />
 
     <div class="mx-auto max-w-3xl">
       <div class="scroll-animate glass rounded-2xl p-8">
@@ -48,7 +59,7 @@ const contactMethods = [
           {
             contactMethods.map((method, index) => (
               <div class="flex items-center gap-4" style={`animation-delay: ${index * 0.1}s;`}>
-                <div class="bg-primary/10 shrink-0 rounded-lg p-3">
+                <div class="from-primary/20 to-secondary/20 shrink-0 rounded-lg bg-gradient-to-br p-3">
                   {method.svgFill ? (
                     <svg
                       class="text-primary h-6 w-6"
@@ -86,12 +97,13 @@ const contactMethods = [
         </div>
 
         <!-- CTA -->
-        <div class="border-t border-white/10 pt-8 text-center">
+        <div
+          class="from-primary/5 to-secondary/5 -mx-8 -mb-8 rounded-b-2xl bg-gradient-to-r px-8 py-8 text-center">
           <p class="text-light-muted mb-6">
-            Disponible para proyectos freelance, consultoría técnica y oportunidades de liderazgo.
+            {t.contact.available}
           </p>
           <Button href={`mailto:${personal.email}`} size="lg">
-            Enviar email
+            {t.contact.cta}
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
                 stroke-linecap="round"

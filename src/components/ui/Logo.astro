@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<span class:list={['logo font-mono font-bold', className]}>
+  <span class="text-light-muted">&lt;/</span><span class="gradient-text">InyerM</span><span
+    class="text-light-muted">&gt;</span
+  >
+</span>
+
+<style>
+  .logo {
+    letter-spacing: -0.02em;
+  }
+</style>

@@ -2,19 +2,30 @@
 import Container from '../common/Container.astro';
 import SectionTitle from '../common/SectionTitle.astro';
 import { experiences } from '../../data/experience';
+import { useTranslations } from '../../i18n/utils';
+import type { Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
 ---
 
 <section id="experience" class="relative py-24">
   <!-- Background accent -->
-  <div class="bg-primary/5 pointer-events-none absolute inset-0 -skew-y-3 transform"></div>
+  <div
+    class="from-primary/5 via-accent/5 to-secondary/5 pointer-events-none absolute inset-0 -skew-y-3 transform bg-gradient-to-r">
+  </div>
 
   <Container class="relative z-10">
-    <SectionTitle title="Experiencia" subtitle="Mi trayectoria profesional" />
+    <SectionTitle title={t.experience.title} subtitle={t.experience.subtitle} />
 
     <div class="relative">
-      <!-- Timeline line -->
+      <!-- Timeline line with gradient -->
       <div
-        class="bg-primary/20 absolute top-0 left-0 hidden h-full w-0.5 md:left-1/2 md:block md:-translate-x-1/2">
+        class="from-primary via-secondary to-accent absolute top-0 left-0 hidden h-full w-0.5 bg-gradient-to-b opacity-30 md:left-1/2 md:block md:-translate-x-1/2">
       </div>
 
       <!-- Experience items -->
@@ -24,25 +35,22 @@ import { experiences } from '../../data/experience';
             <div
               class="scroll-animate relative md:flex md:items-center md:justify-between"
               style={`animation-delay: ${index * 0.15}s;`}>
-              {/* Timeline dot */}
               <div class="bg-primary animate-pulse-glow absolute top-8 left-0 hidden h-4 w-4 rounded-full md:left-1/2 md:block md:-translate-x-1/2" />
 
-              {/* Content card - alternating sides */}
               <div
                 class={`glass w-full rounded-2xl p-6 md:w-5/12 ${
                   index % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'
                 }`}>
-                {/* Date badge */}
-                <div class="bg-primary/10 text-primary mb-4 inline-flex rounded-full px-3 py-1 text-sm font-medium">
-                  {exp.startDate} - {exp.endDate}
+                <div class="from-primary/20 to-secondary/20 text-primary mb-4 inline-flex rounded-full bg-gradient-to-r px-3 py-1 text-sm font-medium">
+                  {exp.startDate} - {exp.endDate ? exp.endDate : t.experience.present}
                 </div>
 
-                <h3 class="mb-1 text-xl font-bold">{exp.position}</h3>
-                <p class="text-primary mb-4 font-medium">{exp.company}</p>
+                <h3 class="mb-1 text-xl font-bold">{exp.position[locale]}</h3>
+                <p class="gradient-text mb-4 font-medium">{exp.company}</p>
                 <p class="text-light-muted mb-4 text-sm">{exp.location}</p>
 
                 <ul class="space-y-2">
-                  {exp.highlights.map((highlight) => (
+                  {exp.highlights[locale].map((highlight) => (
                     <li class="text-light-muted flex items-start gap-2 text-sm">
                       <svg
                         class="text-secondary mt-1 h-4 w-4 shrink-0"

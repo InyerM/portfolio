@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/common/Navbar.astro';
+import Footer from '../../components/common/Footer.astro';
+import Hero from '../../components/sections/Hero.astro';
+import About from '../../components/sections/About.astro';
+import Projects from '../../components/sections/Projects.astro';
+import Experience from '../../components/sections/Experience.astro';
+import Skills from '../../components/sections/Skills.astro';
+import Contact from '../../components/sections/Contact.astro';
+
+const locale = 'es';
+const title = 'InyerM | Líder Técnico & Arquitecto de Software';
+const description =
+  'Líder Técnico y Arquitecto de Software con más de 5 años de experiencia construyendo arquitecturas cloud escalables, liderando equipos de alto rendimiento y entregando soluciones de software innovadoras.';
+---
+
+<Layout title={title} description={description} locale={locale} canonicalUrl="/es">
+  <Navbar locale={locale} />
+  <main>
+    <Hero locale={locale} />
+    <About locale={locale} />
+    <Projects locale={locale} />
+    <Experience locale={locale} />
+    <Skills locale={locale} />
+    <Contact locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</Layout>

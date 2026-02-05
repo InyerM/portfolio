@@ -1,43 +1,56 @@
 ---
 import Container from '../common/Container.astro';
 import SectionTitle from '../common/SectionTitle.astro';
-import { skills } from '../../data/personal';
+import { skills, getYearsOfExperience } from '../../data/personal';
+import { useTranslations } from '../../i18n/utils';
+import type { Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const years = getYearsOfExperience();
 
 const stats = [
-  { value: '4+', label: 'Años de experiencia' },
-  { value: '25+', label: 'Profesionales contratados' },
-  { value: '53%', label: 'Reducción de costos' },
-  { value: '15+', label: 'Microservicios diseñados' },
+  { value: `${years}+`, label: t.about.stats.years },
+  { value: '25+', label: t.about.stats.hired },
+  { value: '53%', label: t.about.stats.costs },
+  { value: '15+', label: t.about.stats.microservices },
 ];
 ---
 
 <section id="about" class="relative py-24">
-  <Container>
-    <SectionTitle title="Sobre mí" subtitle="Conoce mi trayectoria y lo que me apasiona" />
+  <!-- Background gradient -->
+  <div
+    class="from-primary/5 to-secondary/5 pointer-events-none absolute inset-0 bg-gradient-to-br via-transparent">
+  </div>
+
+  <Container class="relative z-10">
+    <SectionTitle title={t.about.title} subtitle={t.about.subtitle} />
 
     <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
       <!-- Left: About text -->
       <div class="scroll-animate">
         <div class="glass rounded-2xl p-8">
-          <h3 class="mb-4 text-2xl font-bold">Tech Lead & Software Architect</h3>
+          <h3 class="gradient-text mb-4 text-2xl font-bold">Tech Lead & Software Architect</h3>
           <p class="text-light-muted mb-6 leading-relaxed">
-            Con más de 4 años de experiencia en desarrollo de software, me especializo en liderar
-            equipos técnicos y diseñar arquitecturas escalables en la nube. Mi enfoque está en
-            transformar sistemas monolíticos en microservicios eficientes, optimizando tanto el
-            rendimiento como los costos operativos.
+            {t.about.description1.replace('{years}', String(years))}
           </p>
           <p class="text-light-muted mb-6 leading-relaxed">
-            He liderado equipos distribuidos en múltiples zonas horarias, gestionando proyectos para
-            clientes internacionales con comunicación en inglés. Mi pasión es impulsar la innovación
-            tecnológica mientras formo equipos de alto rendimiento.
+            {t.about.description2}
           </p>
 
           <!-- Languages -->
           <div class="flex flex-wrap gap-3">
             {
               skills.languages_spoken.map((lang) => (
-                <span class="rounded-full bg-white/5 px-4 py-2 text-sm">
-                  {lang.name} <span class="text-light-muted">({lang.level})</span>
+                <span class="from-primary/10 to-secondary/10 rounded-full bg-gradient-to-r px-4 py-2 text-sm">
+                  {typeof lang.name === 'object' ? lang.name[locale] : lang.name}{' '}
+                  <span class="text-light-muted">
+                    ({typeof lang.level === 'object' ? lang.level[locale] : lang.level})
+                  </span>
                 </span>
               ))
             }
@@ -50,9 +63,11 @@ const stats = [
         {
           stats.map((stat, index) => (
             <div
-              class="glass rounded-2xl p-6 text-center transition-all duration-300 hover:scale-105"
+              class="glass group rounded-2xl p-6 text-center transition-all duration-300 hover:scale-105"
               style={`animation-delay: ${index * 0.1}s;`}>
-              <div class="gradient-text mb-2 text-4xl font-bold">{stat.value}</div>
+              <div class="gradient-text mb-2 text-4xl font-bold transition-transform duration-300 group-hover:scale-110">
+                {stat.value}
+              </div>
               <div class="text-light-muted text-sm">{stat.label}</div>
             </div>
           ))
