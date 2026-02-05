@@ -1,0 +1,100 @@
+# Portfolio - Inyer Marin | Development Standards
+
+## Project Overview
+Personal portfolio built with Astro and Tailwind CSS. Single page application with modern tech aesthetic, scroll animations, and glassmorphism effects.
+
+## Tech Stack
+- **Framework**: Astro 5.x (SSG)
+- **Styling**: Tailwind CSS 4.x
+- **Language**: TypeScript (strict mode)
+- **Tooling**: ESLint, Prettier, Husky
+
+## Architecture Principles
+
+### Component Organization
+- All components MUST be Astro components (.astro files)
+- NO React/Vue/Svelte components unless strictly necessary for interactivity
+- Use client-side JavaScript sparingly with `<script>` tags in Astro components
+- Components should be in `src/components/` organized by feature/section
+
+### File Structure
+```
+src/
+├── components/
+│   ├── common/      # Shared components (Button, Card, etc.)
+│   ├── sections/    # Page sections (Hero, About, Experience, etc.)
+│   └── ui/          # UI primitives
+├── layouts/         # Page layouts
+├── pages/           # Astro pages
+├── styles/          # Global styles
+├── data/            # Static data (projects, experience, etc.)
+└── lib/
+    └── utils/       # Utility functions
+```
+
+### Styling Guidelines
+- Use Tailwind utility classes directly in components
+- Prefer CSS custom properties for theme values
+- Mobile-first responsive design (sm: md: lg: xl:)
+- Consistent spacing using Tailwind scale (4, 8, 12, 16, 20, 24, etc.)
+
+## TypeScript Standards
+
+### Strict Mode Rules
+- NO `any` type - use proper typing or `unknown`
+- Explicit return types on all functions
+- Use `type` imports for type-only imports
+- Interfaces for object shapes, types for unions/intersections
+
+### Naming Conventions
+- Components: PascalCase (HeroSection.astro)
+- Utilities: camelCase (formatDate.ts)
+- Constants: SCREAMING_SNAKE_CASE
+- Types/Interfaces: PascalCase with descriptive names
+
+## Code Quality
+
+### ESLint Rules (Enforced)
+- No unused imports
+- No console.log in production
+- Strict equality (===)
+- Consistent type imports
+
+### Prettier Formatting
+- Single quotes
+- Trailing commas
+- 2 space indentation
+- 100 char line width
+- Astro plugin for .astro files
+
+### Pre-commit Checks (Husky)
+```bash
+pnpm lint:fix
+pnpm format:fix
+pnpm typecheck
+pnpm build
+```
+
+## Performance Guidelines
+- Optimize images (use Astro Image component)
+- Lazy load below-the-fold content
+- Minimize client-side JavaScript
+- Use semantic HTML for accessibility
+
+## Animation Standards
+- Use CSS animations/transitions where possible
+- Intersection Observer for scroll animations
+- Respect `prefers-reduced-motion`
+- Keep animations subtle and purposeful
+
+## Accessibility
+- Semantic HTML structure
+- Proper heading hierarchy (h1 -> h2 -> h3)
+- Alt text for all images
+- Focus states for interactive elements
+- ARIA labels where necessary
+
+## Content Data
+- All content data in `src/data/` as TypeScript files
+- Type-safe data structures
+- Easy to update without touching components

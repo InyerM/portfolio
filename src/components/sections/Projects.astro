@@ -1,0 +1,80 @@
+---
+import Container from '../common/Container.astro';
+import SectionTitle from '../common/SectionTitle.astro';
+import { projects } from '../../data/projects';
+---
+
+<section id="projects" class="relative py-24">
+  <Container>
+    <SectionTitle
+      title="Proyectos"
+      subtitle="Algunos de los productos en los que he aportado soluciones de software"
+    />
+
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((project, index) => (
+          <article
+            class="scroll-animate glass group hover:shadow-primary/10 flex flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            style={`animation-delay: ${index * 0.1}s;`}>
+            <div class="mb-4 flex items-start justify-between">
+              <div>
+                <h3 class="group-hover:text-primary mb-1 text-xl font-bold transition-colors">
+                  {project.name}
+                </h3>
+              </div>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-light-muted hover:text-primary shrink-0 transition-colors"
+                aria-label={`Visitar ${project.name}`}>
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </div>
+
+            <p class="text-light-muted mb-4 flex-grow text-sm leading-relaxed">
+              {project.description}
+            </p>
+
+            <div class="mb-4">
+              <h4 class="mb-2 text-xs font-semibold tracking-wider text-white/60 uppercase">
+                Mi aporte
+              </h4>
+              <ul class="space-y-1">
+                {project.contributions.slice(0, 3).map((contribution) => (
+                  <li class="text-light-muted flex items-start gap-2 text-sm">
+                    <svg
+                      class="text-primary mt-1 h-3 w-3 shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20">
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>{contribution}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-auto flex flex-wrap gap-2">
+              {project.technologies.map((tech) => (
+                <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-white/70">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Container>
+</section>

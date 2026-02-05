@@ -1,0 +1,94 @@
+---
+import { personal } from '../../data/personal';
+
+const navLinks = [
+  { label: 'Sobre mí', href: '#about' },
+  { label: 'Proyectos', href: '#projects' },
+  { label: 'Experiencia', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contacto', href: '#contact' },
+];
+---
+
+<nav class="fixed top-0 right-0 left-0 z-50 transition-all duration-300" id="navbar">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="gradient-text text-xl font-bold">
+        {personal.name.split(' ')[0]}
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden items-center gap-8 md:flex">
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="text-light-muted hover:text-primary text-sm font-medium transition-colors duration-300">
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- Mobile menu button -->
+      <button
+        type="button"
+        class="text-light-muted hover:text-primary md:hidden"
+        id="mobile-menu-btn"
+        aria-label="Abrir menú">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="glass hidden md:hidden" id="mobile-menu">
+    <div class="space-y-1 px-4 py-4">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-light-muted hover:text-primary block rounded-lg px-3 py-2 text-base font-medium transition-colors duration-300">
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</nav>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  // Scroll effect
+  window.addEventListener('scroll', () => {
+    if (navbar) {
+      if (window.scrollY > 50) {
+        navbar.classList.add('glass');
+      } else {
+        navbar.classList.remove('glass');
+      }
+    }
+  });
+
+  // Mobile menu toggle
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  // Close mobile menu on link click
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+    });
+  });
+</script>
