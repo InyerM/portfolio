@@ -61,6 +61,20 @@ export const translations = {
       cta: 'Send email',
       available:
         'Available for freelance projects, technical consulting, and leadership opportunities.',
+      form: {
+        name: 'Name',
+        namePlaceholder: 'Your name',
+        email: 'Email',
+        emailPlaceholder: 'your@email.com',
+        message: 'Message',
+        messagePlaceholder: 'Tell me about your project...',
+        send: 'Send Message',
+        sending: 'Sending...',
+        success: 'Message sent successfully!',
+        error: 'Something went wrong. Please try again.',
+        or: 'or',
+        directEmail: 'Send direct email',
+      },
     },
     footer: {
       rights: 'All rights reserved.',
@@ -130,6 +144,20 @@ export const translations = {
       cta: 'Enviar email',
       available:
         'Disponible para proyectos freelance, consultoría técnica y oportunidades de liderazgo.',
+      form: {
+        name: 'Nombre',
+        namePlaceholder: 'Tu nombre',
+        email: 'Email',
+        emailPlaceholder: 'tu@email.com',
+        message: 'Mensaje',
+        messagePlaceholder: 'Cuéntame sobre tu proyecto...',
+        send: 'Enviar Mensaje',
+        sending: 'Enviando...',
+        success: '¡Mensaje enviado con éxito!',
+        error: 'Algo salió mal. Por favor intenta de nuevo.',
+        or: 'o',
+        directEmail: 'Enviar email directo',
+      },
     },
     footer: {
       rights: 'Todos los derechos reservados.',

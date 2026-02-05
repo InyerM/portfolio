@@ -7,49 +7,54 @@ interface Props {
 const { words, class: className = '' } = Astro.props;
 ---
 
-<span class:list={['rotating-text inline-block', className]} data-words={JSON.stringify(words)}>
-  <span class="rotating-word">{words[0]}</span>
+<span class="rotating-text-wrapper" data-words={JSON.stringify(words)}>
+  <span class:list={['rotating-text-inner', className]}>{words[0]}</span>
 </span>
 
 <style>
-  .rotating-text {
-    min-width: 280px;
-    text-align: left;
+  .rotating-text-wrapper {
+    display: inline;
+    position: relative;
   }
 
-  .rotating-word {
-    display: inline-block;
-    animation: fadeInOut 3s ease-in-out infinite;
+  .rotating-text-inner {
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
   }
 
-  @keyframes fadeInOut {
-    0%,
-    100% {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    10%,
-    90% {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .rotating-text-inner.fade-out {
+    opacity: 0;
   }
 </style>
 
 <script>
-  document.querySelectorAll('.rotating-text').forEach((el) => {
-    const wordsData = el.getAttribute('data-words');
+  function initRotatingText() {
+    const wrapper = document.querySelector('.rotating-text-wrapper');
+    if (!wrapper) return;
+
+    const inner = wrapper.querySelector('.rotating-text-inner');
+    if (!inner) return;
+
+    const wordsData = wrapper.getAttribute('data-words');
     if (!wordsData) return;
 
     const words = JSON.parse(wordsData) as string[];
-    const wordEl = el.querySelector('.rotating-word');
-    if (!wordEl) return;
-
     let currentIndex = 0;
 
     setInterval(() => {
-      currentIndex = (currentIndex + 1) % words.length;
-      wordEl.textContent = words[currentIndex];
+      inner.classList.add('fade-out');
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % words.length;
+        inner.textContent = words[currentIndex];
+        inner.classList.remove('fade-out');
+      }, 300);
     }, 3000);
-  });
+  }
+
+  // Run on initial load
+  initRotatingText();
+
+  // Re-run on Astro page transitions
+  document.addEventListener('astro:page-load', initRotatingText);
 </script>
