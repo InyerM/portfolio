@@ -38,11 +38,41 @@ export const rotatingWords = {
 } as const;
 
 export const skills = {
-  languages: ['JavaScript', 'TypeScript', 'Python', 'SQL'],
-  frameworks: ['Node.js', 'Express.js', 'NestJS', 'React', 'Next.js', 'FastAPI', 'Astro'],
-  devops: ['AWS', 'Terraform', 'Jenkins', 'ArgoCD', 'GitHub Actions', 'Docker', 'Kubernetes'],
+  languages: ['JavaScript', 'TypeScript', 'Java', 'Python', 'SQL'],
+  frameworks: [
+    'Node.js',
+    'Express.js',
+    'NestJS',
+    'Spring Boot',
+    'React',
+    'Next.js',
+    'FastAPI',
+    'Astro',
+  ],
+  devops: [
+    'AWS',
+    'Terraform',
+    'Kubernetes',
+    'Docker',
+    'Jenkins',
+    'ArgoCD',
+    'GitHub Actions',
+    'GitLab CI/CD',
+    'Cloudflare',
+  ],
   databases: ['PostgreSQL', 'Redis', 'MySQL'],
   testing: ['Jest', 'Vitest', 'Playwright'],
+  ai: ['Claude Code', 'MCP', 'n8n', 'AI/ML', 'Voice Agents', 'AI Code Review'],
+  integrations: [
+    'Stripe',
+    'Pay Theory',
+    'Sila',
+    'Plaid',
+    'Xero',
+    'Kafka',
+    'Google APIs',
+    'Microsoft APIs',
+  ],
   soft: {
     en: [
       'Technical Leadership',

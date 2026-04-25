@@ -1,6 +1,9 @@
+export type Company = 'Linda Mar Associates' | 'Inlaze';
+
 export interface Project {
   name: string;
-  url: string;
+  company: Company;
+  url?: string;
   description: {
     en: string;
     es: string;
@@ -15,6 +18,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'SmartPay Lease',
+    company: 'Linda Mar Associates',
     url: 'https://home.smartpaylease.com',
     description: {
       en: 'Leasing management platform for the US market, facilitating backoffice processes and lease contract management.',
@@ -36,6 +40,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Embrace',
+    company: 'Linda Mar Associates',
     url: 'https://getembrace.co',
     description: {
       en: 'Comprehensive donations and subscriptions platform with identity validation for non-profit organizations.',
@@ -57,25 +62,81 @@ export const projects: Project[] = [
   },
   {
     name: 'B2AI',
+    company: 'Linda Mar Associates',
     url: 'https://www.b2ai.dev',
     description: {
-      en: 'Enterprise automation solutions using artificial intelligence and automated workflows.',
-      es: 'Soluciones de automatización empresarial utilizando inteligencia artificial y workflows automatizados.',
+      en: 'AI automation platform powering intelligent workflows, MCP servers, and AI-driven code review across the company.',
+      es: 'Plataforma de automatización con IA que impulsa workflows inteligentes, servidores MCP y revisión de código con IA en toda la empresa.',
     },
     contributions: {
       en: [
-        'Led team in designing solutions with n8n',
-        'Architected enterprise automation workflows',
+        'Authored 5 Claude Code skills for the shared repo (timesheet, harvest-audit, code-reviewer, secure-development, skills-project-setup), used team-wide',
+        'Built and deployed gdrive MCP server with Sheets/Docs/Drive management',
+        'Deployed AI code-reviewer bot running in SmartPay CI on every merge request',
+        'Productionized n8n flows: Ascent DLP alert categorizer and Cordial Orca SOC2 alerts',
+        'Designed voice agent for Founders & Funders qualification + security advisor refactor',
+        'Authored CodeGuard AI product proposal (architecture, FENRIR funnel, OpenCode benchmark)',
+        'Optimized infra with Terraform (Tailscale removal, VM migration, Cloudflare whitelist)',
       ],
       es: [
-        'Lideré equipo en diseño de soluciones con n8n',
-        'Arquitecté flujos de automatización empresarial',
+        'Creé 5 skills de Claude Code para el repo compartido (timesheet, harvest-audit, code-reviewer, secure-development, skills-project-setup), usadas por todo el equipo',
+        'Construí y desplegué un servidor MCP de gdrive con gestión de Sheets/Docs/Drive',
+        'Desplegué bot de code review con IA corriendo en CI de SmartPay en cada merge request',
+        'Llevé a producción flujos n8n: categorizador de alertas DLP de Ascent y alertas SOC2 de Cordial Orca',
+        'Diseñé agente de voz para flujo de calificación Founders & Funders + refactor de security advisor',
+        'Autoré propuesta de producto CodeGuard AI (arquitectura, embudo FENRIR, benchmark OpenCode)',
+        'Optimicé infraestructura con Terraform (remoción de Tailscale, migración de VM, whitelist en Cloudflare)',
       ],
     },
-    technologies: ['n8n', 'Node.js', 'AI/ML'],
+    technologies: ['Claude Code', 'MCP', 'n8n', 'Terraform', 'Node.js', 'AI/ML'],
+  },
+  {
+    name: 'TailFin / CPD',
+    company: 'Linda Mar Associates',
+    url: 'https://www.clientpaydirect.com',
+    description: {
+      en: 'Financial reporting demo with Xero ledger integration, delivered on a tight 3-week window to unblock client engagement.',
+      es: 'Demo de reportería financiera con integración del libro contable de Xero, entregada en 3 semanas para desbloquear la negociación con el cliente.',
+    },
+    contributions: {
+      en: [
+        'Designed end-to-end architecture for the financial reporting demo',
+        'Delivered Xero ledger integration prototype in 3 weeks',
+        'Unblocked client engagement and follow-on scope',
+      ],
+      es: [
+        'Diseñé arquitectura end-to-end del demo de reportería financiera',
+        'Entregué prototipo de integración con libro contable de Xero en 3 semanas',
+        'Desbloqueé la negociación con el cliente y alcance posterior',
+      ],
+    },
+    technologies: ['Node.js', 'Xero API', 'TypeScript'],
+  },
+  {
+    name: 'StretchBill',
+    company: 'Linda Mar Associates',
+    url: 'https://www.stretchbill.com',
+    description: {
+      en: 'PCI-compliant payments demo for healthcare billing, integrating Pay Theory SDK and a Stripe card-processing flow.',
+      es: 'Demo de pagos PCI-compliant para facturación de salud, integrando el SDK de Pay Theory y un flujo de procesamiento de tarjetas con Stripe.',
+    },
+    contributions: {
+      en: [
+        'Delivered Pay Theory PCI-compliant SDK demo in 8 weeks',
+        'Designed Stripe card-processing integration for healthcare billing',
+        'Defined PCI-scoped architecture and tokenization flow',
+      ],
+      es: [
+        'Entregué demo del SDK PCI-compliant de Pay Theory en 8 semanas',
+        'Diseñé integración con Stripe para procesamiento de tarjetas en facturación de salud',
+        'Definí arquitectura con alcance PCI y flujo de tokenización',
+      ],
+    },
+    technologies: ['Pay Theory', 'Stripe', 'Node.js', 'TypeScript'],
   },
   {
     name: 'Cluny Advisors',
+    company: 'Linda Mar Associates',
     url: 'https://www.clunyadvisors.com',
     description: {
       en: 'Management system for law firm with data processing and legal information standardization.',
@@ -97,6 +158,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Commizzion',
+    company: 'Inlaze',
     url: 'https://commizzion.com',
     description: {
       en: 'Betting affiliate platform with backoffice modules, statistics and connections with multiple APIs.',
@@ -120,6 +182,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Gannar',
+    company: 'Inlaze',
     url: 'https://gannar.com',
     description: {
       en: 'Microservices architecture for betting platform with payment integration and risk management.',
@@ -141,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Blaze / Stake / Betano',
+    company: 'Inlaze',
     url: 'https://blaze.bet.br',
     description: {
       en: 'Technical consulting for betting platforms across multiple Latin American countries.',

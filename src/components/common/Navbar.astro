@@ -122,7 +122,7 @@ const otherLocalePath = getLocalizedPath('/', otherLocale);
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
+  const sections = document.querySelectorAll<HTMLElement>('section[id]');
 
   // Scroll effect for navbar glass
   window.addEventListener('scroll', () => {
